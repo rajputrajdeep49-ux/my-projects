@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customers - Inventory Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>Inventory</h2>
+
+            <span>Management System</span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/" class="menu">
+                🏠 Dashboard
+            </a>
+
+            <a href="/products" class="menu">
+                📦 Products
+            </a>
+
+            <a href="/suppliers" class="menu">
+                🏢 Suppliers
+            </a>
+
+            <a href="/customers" class="menu active">
+                👥 Customers
+            </a>
+
+            <a href="#" class="menu">
+                🏭 Warehouses
+            </a>
+
+            <a href="#" class="menu">
+                📥 Purchases
+            </a>
+
+            <a href="#" class="menu">
+                📤 Sales
+            </a>
+
+            <a href="#" class="menu">
+                📊 Stock
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Customers</h1>
+
+            <p>Manage all customers in your inventory system</p>
+
+        </div>
+
+
+        <!-- Customer Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for customer in customers %}
+
+                    <tr>
+
+                        <td>
+                            {{ customer.CustomerID }}
+                        </td>
+
+                        <td>
+                            {{ customer.CustomerName }}
+                        </td>
+
+                        <td>
+                            {{ customer.Phone }}
+                        </td>
+
+                        <td>
+                            {{ customer.Email }}
+                        </td>
+
+                        <td>
+                            {{ customer.Address }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

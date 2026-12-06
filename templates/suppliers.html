@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Suppliers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Inventory</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav>
+
+            <a href="/" class="menu">
+                🏠 Dashboard
+            </a>
+
+            <a href="/products" class="menu">
+                📦 Products
+            </a>
+
+             <a href="{{ url_for('suppliers') }}" class="menu active">
+    🏢            Suppliers
+                </a>
+
+            <a href="/customers" class="menu">
+                👥 Customers
+            </a>
+
+            <a href="/warehouses" class="menu">
+                🏭 Warehouses
+            </a>
+
+            <a href="/purchases" class="menu">
+                📥 Purchases
+            </a>
+
+            <a href="/sales" class="menu">
+                📤 Sales
+            </a>
+
+            <a href="#" class="menu">
+                📊 Stock
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Suppliers</h1>
+
+            <p>Manage all suppliers</p>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Supplier Name</th>
+                        <th>Contact Person</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for supplier in suppliers %}
+
+                    <tr>
+
+                        <td>{{ supplier.SupplierID }}</td>
+
+                        <td>{{ supplier.SupplierName }}</td>
+
+                        <td>{{ supplier.ContactPerson }}</td>
+
+                        <td>{{ supplier.Phone }}</td>
+
+                        <td>{{ supplier.Email }}</td>
+
+                        <td>{{ supplier.Address }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

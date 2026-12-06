@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management - Inventory System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Inventory</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav>
+            <a href="/" class="menu">🏠 Dashboard</a>
+            <a href="/products" class="menu">📦 Products</a>
+            <a href="/suppliers" class="menu">🏢 Suppliers</a>
+            <a href="/customers" class="menu">👥 Customers</a>
+            <a href="/warehouses" class="menu">🏭 Warehouses</a>
+            <a href="/purchases" class="menu">📥 Purchases</a>
+            <a href="/sales" class="menu">📤 Sales</a>
+            <a href="/stock" class="menu active">📊 Stock</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Stock Management</h1>
+            <p>Monitor product quantities across warehouses</p>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Stock Records</h3>
+                <h2>{{ stock_records|length }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock Records</h3>
+                <h2>{{ low_stock_count }}</h2>
+                <p>Quantity at or below reorder level</p>
+            </div>
+
+        </div>
+
+        <!-- Stock Table -->
+        <div class="table-container" style="margin-top: 25px;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stock ID</th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Warehouse</th>
+                        <th>Quantity</th>
+                        <th>Reorder Level</th>
+                        <th>Status</th>
+                        <th>Last Updated</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in stock_records %}
+                    <tr>
+                        <td>{{ item.StockID }}</td>
+                        <td>{{ item.ProductName }}</td>
+                        <td>{{ item.SKU }}</td>
+                        <td>{{ item.WarehouseName }}</td>
+                        <td>{{ item.Quantity }}</td>
+                        <td>{{ item.ReorderLevel }}</td>
+
+                        <td>
+                            {% if item.Quantity <= item.ReorderLevel %}
+                                <span style="color: #dc2626; font-weight: bold;">
+                                    Low Stock
+                                </span>
+                            {% else %}
+                                <span style="color: #15803d; font-weight: bold;">
+                                    In Stock
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.LastUpdated }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8">No stock records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

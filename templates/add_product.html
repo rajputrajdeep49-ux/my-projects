@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Inventory Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 700px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn, .cancel-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            border: none;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Inventory</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav>
+            <a href="/" class="menu">🏠 Dashboard</a>
+            <a href="/products" class="menu active">📦 Products</a>
+            <a href="/suppliers" class="menu">🏢 Suppliers</a>
+            <a href="/customers" class="menu">👥 Customers</a>
+            <a href="/warehouses" class="menu">🏭 Warehouses</a>
+            <a href="/purchases" class="menu">📥 Purchases</a>
+            <a href="/sales" class="menu">📤 Sales</a>
+            <a href="/stock" class="menu">📊 Stock</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <h1>Add New Product</h1>
+            <p>Enter the details to register a product.</p>
+        </div>
+
+        <div class="form-card">
+            <form action="{{ url_for('add_product') }}" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="ProductName">Product Name</label>
+                        <input id="ProductName" type="text"
+                               name="ProductName" required maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SKU">SKU</label>
+                        <input id="SKU" type="text"
+                               name="SKU" required maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CategoryID">Category</label>
+                        <select id="CategoryID" name="CategoryID" required>
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.CategoryID }}">
+                                {{ category.CategoryName }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SupplierID">Supplier (optional)</label>
+                        <select id="SupplierID" name="SupplierID">
+                            <option value="">No Supplier</option>
+                            {% for supplier in suppliers %}
+                            <option value="{{ supplier.SupplierID }}">
+                                {{ supplier.SupplierName }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="UnitPrice">Unit Price (₹)</label>
+                        <input id="UnitPrice" type="number"
+                               name="UnitPrice" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ReorderLevel">Reorder Level</label>
+                        <input id="ReorderLevel" type="number"
+                               name="ReorderLevel" min="0"
+                               value="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Unit">Unit</label>
+                        <input id="Unit" type="text" name="Unit"
+                               value="pcs" maxlength="30" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">
+                        Save Product
+                    </button>
+
+                    <a href="{{ url_for('products') }}" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

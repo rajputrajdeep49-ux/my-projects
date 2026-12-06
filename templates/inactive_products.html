@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inactive Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Inactive Products</h1>
+    <p>Products that have been deactivated.</p>
+
+    <a href="{{ url_for('products') }}" class="edit-btn">
+        Back to Products
+    </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>SKU</th>
+                <th>Unit Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.ProductID }}</td>
+                <td>{{ product.ProductName }}</td>
+                <td>{{ product.SKU }}</td>
+                <td>₹{{ product.UnitPrice }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('restore_product', product_id=product.ProductID) }}">
+                        <button type="submit" class="edit-btn">
+                            Restore
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No inactive products found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

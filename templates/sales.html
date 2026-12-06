@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Inventory Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Inventory</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav>
+            <a href="/" class="menu">🏠 Dashboard</a>
+            <a href="/products" class="menu">📦 Products</a>
+            <a href="/suppliers" class="menu">🏢 Suppliers</a>
+            <a href="/customers" class="menu">👥 Customers</a>
+            <a href="/warehouses" class="menu">🏭 Warehouses</a>
+            <a href="/purchases" class="menu">📥 Purchases</a>
+            <a href="/sales" class="menu active">📤 Sales</a>
+           <a href="{{ url_for('stock') }}" class="menu">
+                    📊 Stock
+                </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Sales</h1>
+            <p>View all sales records</p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Customer</th>
+                        <th>Warehouse</th>
+                        <th>Sale Date</th>
+                        <th>Invoice No.</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.SaleID }}</td>
+                        <td>{{ sale.CustomerName or 'Walk-in Customer' }}</td>
+                        <td>{{ sale.WarehouseName }}</td>
+                        <td>{{ sale.SaleDate }}</td>
+                        <td>{{ sale.InvoiceNo or '-' }}</td>
+                        <td>₹{{ sale.TotalAmount }}</td>
+                        <td>{{ sale.Status }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No sales records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>
